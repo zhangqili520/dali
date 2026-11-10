@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大力城乡建筑设计咨询工作室 — 海口｜自建房 · 改造 · 报建咨询</title>
+<meta name="description" content="20 年建筑设计经验，海口本地独立执业。乡村自建房/乡墅设计、民宿改造、小商业空间、私宅适老化改造、城市更新咨询、报建咨询。先聊聊，不收费。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens: primitive -> semantic ============ */
+:root{
+  --p-space:#050718;
+  --p-space-2:#0a1030;
+  --p-glass:rgba(26,34,72,.42);
+  --p-line:rgba(120,168,255,.22);
+  --p-line-hi:rgba(140,190,255,.45);
+  --p-text:#c3cdec;
+  --p-text-hi:#eef3ff;
+  --p-text-dim:#8894bd;
+  --p-accent:#4dd8ff;
+  --p-violet:#a78bfa;
+  --bg:var(--p-space);
+  --surface:var(--p-glass);
+  --line:var(--p-line);
+  --line-hi:var(--p-line-hi);
+  --text:var(--p-text);
+  --text-hi:var(--p-text-hi);
+  --text-dim:var(--p-text-dim);
+  --accent:var(--p-accent);
+  --violet:var(--p-violet);
+  --glow-cyan:0 0 24px rgba(77,216,255,.28),0 0 64px rgba(77,216,255,.10);
+  --font-display:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  --font-body:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+  font:16px/1.7 var(--font-body);
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 12% -8%, rgba(124,92,255,.16), transparent 60%),
+    radial-gradient(1000px 640px at 88% 12%, rgba(56,140,255,.14), transparent 60%),
+    radial-gradient(900px 900px at 50% 110%, rgba(77,216,255,.08), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#04101f}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0}
+.mono{font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase}
+.accent{color:var(--accent);text-shadow:0 0 18px rgba(77,216,255,.45)}
+
+/* ============ Header ============ */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--pad);height:64px;
+  background:rgba(5,7,24,.66);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:baseline;gap:12px;min-height:44px}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-hi);letter-spacing:.04em}
+.brand-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--text-dim)}
+nav{display:flex;align-items:center;gap:28px}
+nav .nav-link{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;
+  color:var(--text-dim);padding:12px 2px;min-height:44px;
+  display:inline-flex;align-items:center;
+  transition:color .18s ease-out,text-shadow .18s ease-out;
+}
+nav .nav-link:hover{color:var(--text-hi);text-shadow:0 0 12px rgba(77,216,255,.6)}
+nav .nav-link:hover::before{content:"/ ";color:var(--accent)}
+.header-cta{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;
+  color:#04101f;background:linear-gradient(135deg,#6fe3ff,#38b6ff);
+  box-shadow:0 0 18px rgba(77,216,255,.45);
+  padding:0 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;
+  transition:box-shadow .18s ease-out,transform .18s ease-out;
+}
+.header-cta:hover{box-shadow:0 0 28px rgba(77,216,255,.7);transform:translateY(-1px)}
+.header-cta:active{transform:translateY(0)}
+@media (max-width:820px){nav .nav-link{display:none}}
+@media (max-width:640px){
+  .brand-tag{display:none}
+  .brand-name{font-size:13px;letter-spacing:.02em}
+  .brand{gap:8px}
+  .header-cta{padding:0 12px;font-size:10px;min-height:40px}
+}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.beam{
+  position:absolute;pointer-events:none;filter:blur(26px);opacity:.5;
+  width:60vmax;height:2px;
+}
+.beam.b1{
+  top:22%;left:-12%;
+  background:linear-gradient(90deg,transparent,rgba(77,216,255,.7),transparent);
+  transform:rotate(-18deg);
+}
+.beam.b2{
+  bottom:18%;right:-14%;
+  background:linear-gradient(90deg,transparent,rgba(167,139,250,.6),transparent);
+  transform:rotate(-18deg);
+}
+.hero-cross{position:absolute;font-family:var(--font-mono);color:rgba(120,168,255,.35);font-size:14px;pointer-events:none;user-select:none}
+.hero-cross.tl{top:84px;left:var(--pad)}
+.hero-cross.tr{top:84px;right:var(--pad)}
+.hero-inner{position:relative;z-index:2;padding:96px var(--pad) 120px}
+.kicker{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;
+  color:var(--text-dim);margin-bottom:28px;display:flex;flex-wrap:wrap;row-gap:8px;align-items:center;gap:12px;
+  max-width:100%;min-width:0;overflow-wrap:break-word;
+}
+.kicker::before{content:"";width:34px;height:1px;background:var(--accent);box-shadow:0 0 8px rgba(77,216,255,.8)}
+.hero h1{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(38px,9.2vw,118px);
+  line-height:1.08;letter-spacing:-.01em;color:var(--text-hi);
+}
+.hero h1 .line{
+  background:linear-gradient(180deg,#ffffff 30%,#a9d4ff 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hero h1 .accent{
+  -webkit-text-fill-color:var(--accent);color:var(--accent);
+  text-shadow:0 0 26px rgba(77,216,255,.55);
+}
+.hero h1 .row{display:block;overflow:hidden}
+.hero h1 .line{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.hero.loaded h1 .line{transform:translateY(0)}
+.hero h1 .row:nth-child(2) .line{transition-delay:.12s}
+.hero-sub{
+  max-width:34em;margin-top:30px;font-size:clamp(15px,1.6vw,18px);
+  color:var(--text-dim);
+  opacity:0;transform:translateY(14px);transition:opacity .7s ease-out .35s,transform .7s ease-out .35s;
+}
+.hero.loaded .hero-sub{opacity:1;transform:none}
+.hero-cta{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+  opacity:0;transform:translateY(14px);transition:opacity .7s ease-out .5s,transform .7s ease-out .5s}
+.hero.loaded .hero-cta{opacity:1;transform:none}
+.btn-pill{
+  position:relative;overflow:hidden;border-radius:999px;
+  border:1px solid var(--line-hi);color:var(--accent);
+  background:rgba(26,34,72,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(160,210,255,.18),0 0 16px rgba(77,216,255,.12);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;
+  padding:0 30px;min-height:48px;display:inline-flex;align-items:center;
+  transition:color .22s ease-out,box-shadow .22s ease-out,border-color .22s ease-out;isolation:isolate;
+}
+.btn-pill::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(135deg,#6fe3ff,#38b6ff);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .25s ease-out;z-index:-1;
+}
+.btn-pill:hover{color:#04101f;border-color:var(--accent);box-shadow:0 0 28px rgba(77,216,255,.5)}
+.btn-pill:hover::after{transform:scaleY(1)}
+.btn-ghost{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.18em;color:var(--text-dim);
+  min-height:48px;display:inline-flex;align-items:center;gap:8px;
+  transition:color .18s ease-out,text-shadow .18s ease-out;
+}
+.btn-ghost:hover{color:var(--text-hi);text-shadow:0 0 12px rgba(77,216,255,.5)}
+.btn-ghost .arrow{display:inline-block;transition:transform .22s ease-out}
+.btn-ghost:hover .arrow{transform:translateY(3px)}
+.hero-foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:0 var(--pad) 26px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:rgba(136,148,189,.55);
+}
+.hero-foot span{min-width:0;overflow-wrap:break-word}
+@media (max-width:640px){.hero-foot .right{display:none}}
+
+/* ============ Sections ============ */
+section{padding:clamp(72px,10vw,140px) var(--pad);position:relative}
+.sec-head{margin-bottom:clamp(40px,5vw,64px);max-width:1120px}
+.sec-label{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;color:var(--text-dim);
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.sec-label::after{content:"";flex:0 0 60px;height:1px;background:var(--line-hi)}
+.sec-label .idx{color:var(--accent);text-shadow:0 0 10px rgba(77,216,255,.5)}
+.sec-title{
+  font-family:var(--font-display);font-weight:700;color:var(--text-hi);
+  font-size:clamp(28px,4.6vw,54px);line-height:1.15;letter-spacing:-.01em;
+}
+.sec-note{margin-top:16px;color:var(--text-dim);max-width:38em}
+
+/* Services grid — glass glow cards */
+.svc-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1120px}
+@media (min-width:640px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){.svc-grid{grid-template-columns:1fr 1fr 1fr}}
+.svc{
+  background:var(--surface);
+  border:1px solid var(--line);border-radius:20px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(160,210,255,.14),0 0 0 rgba(77,216,255,0);
+  padding:30px 26px 26px;min-height:230px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:transform .22s ease-out,border-color .22s ease-out,box-shadow .22s ease-out;
+}
+.svc:hover{
+  transform:translateY(-4px);
+  border-color:var(--line-hi);
+  box-shadow:inset 0 1px 0 rgba(160,210,255,.22),var(--glow-cyan);
+}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start}
+.svc-idx{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--text-dim)}
+.svc-icon{
+  width:36px;height:36px;stroke:var(--accent);stroke-width:1.5;fill:none;stroke-linecap:square;
+  filter:drop-shadow(0 0 6px rgba(77,216,255,.55));
+}
+.svc h3{font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--text-hi)}
+.svc p{font-size:14px;color:var(--text-dim);line-height:1.75}
+.svc .svc-tag{margin-top:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:rgba(136,148,189,.8)}
+
+/* Process */
+.steps{max-width:1120px;display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{border-top:1px solid var(--line);padding:26px 24px 30px 0;position:relative}
+.step::before{
+  content:"";position:absolute;top:-1px;left:0;width:44px;height:1px;
+  background:var(--accent);box-shadow:0 0 10px rgba(77,216,255,.8);
+  transition:width .3s ease-out;
+}
+.step:hover::before{width:100%}
+.step-no{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--accent);display:block;margin-bottom:14px;text-shadow:0 0 10px rgba(77,216,255,.4)}
+.step h3{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--text-hi);margin-bottom:10px}
+.step p{font-size:14px;color:var(--text-dim);line-height:1.75;max-width:30em}
+
+/* Why me */
+.why-wrap{max-width:820px}
+.why-list{display:flex;flex-direction:column}
+.why-item{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:36px 1fr;gap:16px}
+.why-item:last-child{border-bottom:1px solid var(--line)}
+.why-item .mark{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:.1em;padding-top:4px}
+.why-item h3{font-size:16px;font-weight:700;color:var(--text-hi);margin-bottom:6px}
+.why-item p{font-size:14px;color:var(--text-dim);line-height:1.75}
+
+/* Contact */
+.contact{
+  background:linear-gradient(180deg,rgba(26,34,72,.35),rgba(10,16,48,.55));
+  border-top:1px solid var(--line);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.contact .sec-title{font-size:clamp(34px,7vw,84px)}
+.contact-actions{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.contact-meta{
+  margin-top:44px;display:grid;grid-template-columns:1fr;gap:18px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--text-dim);
+}
+@media (min-width:700px){.contact-meta{grid-template-columns:repeat(3,auto);justify-content:start;gap:48px}}
+.contact-meta b{display:block;color:var(--text-hi);font-weight:500;margin-top:6px;font-size:13px;letter-spacing:.06em}
+.copy-btn .state-done{display:none}
+.copy-btn.done .state-idle{display:none}
+.copy-btn.done .state-done{display:inline}
+.qr-block{
+  display:flex;align-items:center;gap:14px;
+  border:1px solid var(--line);background:rgba(5,7,24,.5);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(160,210,255,.12);
+  padding:12px 18px 12px 12px;
+}
+.qr-block img{display:block;width:118px;height:118px;object-fit:cover;border-radius:8px}
+.qr-cap{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;
+  color:var(--text-dim);line-height:1.9;text-transform:uppercase;
+}
+
+/* Footer */
+footer{
+  padding:26px var(--pad);border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:rgba(136,148,189,.55);
+}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .line{transform:none}
+  .hero-sub,.hero-cta{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top" aria-label="回到顶部">
+    <span class="brand-name">大力城乡建筑设计咨询工作室</span>
+    <span class="brand-tag">EST.2006 / HAIKOU</span>
+  </a>
+  <nav aria-label="页面导航">
+    <a class="nav-link" href="#services">服务</a>
+    <a class="nav-link" href="#process">流程</a>
+    <a class="nav-link" href="#why">为什么是我</a>
+    <a class="header-cta" href="#contact">免费聊聊</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="beam b1" aria-hidden="true"></div>
+    <div class="beam b2" aria-hidden="true"></div>
+    <span class="hero-cross tl">+</span>
+    <span class="hero-cross tr">+</span>
+    <div class="hero-inner">
+      <p class="kicker">INDEPENDENT ARCHITECT · 20.04°N 110.34°E · HAIKOU</p>
+      <h1>
+        <span class="row" data-speed="0.12"><span class="line">在海南盖房子，</span></span>
+        <span class="row" data-speed="0.05"><span class="line">先找个<span class="accent">懂行</span>的人。</span></span>
+      </h1>
+      <p class="hero-sub">
+        我是大力，20 年高级建筑师 / 二级建造师 / 注册监理工程师，独立开干。<br>
+        拒绝公司层层加价，砍掉销售中间传话。<br>
+        在这里，倾听你需求的人，就是为你设计的人；<br>
+        为你设计的人，就是帮你跑现场解决问题的人。<br>
+        <span class="accent">没有中间商，只有懂行人。</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn-pill" href="#contact">免费聊聊 →</a>
+        <a class="btn-ghost" href="#services">看我能做什么 <span class="arrow">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>SELF-BUILT HOUSE · HOMESTAY · RETAIL · AGING-IN-PLACE · URBAN RENEWAL · PERMIT</span>
+      <span class="right">SCROLL ↓</span>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span class="idx">01</span> SERVICES / 服务清单</p>
+      <h2 class="sec-title">大设计院不接的活，<br>正是我最想做好的活。</h2>
+      <p class="sec-note">从一块宅基地到一间小店，所有服务由我本人直接交付：面谈、踏勘、设计、报建协助、工地交底，一个人负责到底。</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc-top">
+          <span class="svc-idx">S/01</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 15 17 5l13 10"/><path d="M7 14v14h20V14"/><path d="M14 28v-8h6v8"/></svg>
+        </div>
+        <h3>乡村自建房 / 乡墅设计</h3>
+        <p>回老家盖房最怕两件事：钱花冤枉，报建被卡。户型设计 + 全套施工图 + 报建代办一条龙，图纸按报建标准出，布局按海南气候做——通风、遮阳、防潮，住进去才知道差别。</p>
+        <span class="svc-tag">房子是用来住的，不是给别人看的</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top">
+          <span class="svc-idx">S/02</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26V12"/><path d="M4 20h26v6"/><path d="M4 23h26"/><path d="M8 20v-4h8v4"/><circle cx="25" cy="15" r="3"/></svg>
+        </div>
+        <h3>民宿改造</h3>
+        <p>老宅旧楼改民宿，先算清两笔账：哪里必须动（结构、消防、报建红线），哪里不值得动（省钱出效果的改造手法）。在地元素用得好，比砸钱装修更出片。</p>
+        <span class="svc-tag">火山岩 / 骑楼在地元素</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top">
+          <span class="svc-idx">S/03</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 12h24l-2-6H7l-2 6Z"/><path d="M6 12v16h22V12"/><path d="M13 28v-9h8v9"/></svg>
+        </div>
+        <h3>小商业空间设计</h3>
+        <p>餐饮、零售、工作室——小店装修水深，消防和报建是隐形地雷，踩一个停业整顿。设计阶段就把红线排掉，装修队拿着图就能开工。</p>
+        <span class="svc-tag">消防 · 报建红线前置排查</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top">
+          <span class="svc-idx">S/04</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M12 11v9h8"/><path d="M12 16h7"/><path d="M20 20l4 8"/><path d="M8 24a8 8 0 1 0 13 6"/></svg>
+        </div>
+        <h3>私宅适老化改造</h3>
+        <p>父母年纪大了，家里的台阶、卫生间、灯光都是隐患。适老化不是装几个扶手，是一次系统的居住安全体检：上门评估、出方案，钱花在刀刃上。</p>
+        <span class="svc-tag">上门评估 · 子女远程可委托</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top">
+          <span class="svc-idx">S/05</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 28V10l7-4v22"/><path d="M13 14l9-4v18"/><path d="M22 18l6-2v12"/><path d="M3 28h28"/></svg>
+        </div>
+        <h3>城市更新设计咨询</h3>
+        <p>临街立面改造、旧楼加装电梯、社区微更新——海口正在推进大规模城市更新。家里有旧楼、铺面、改造想法，先把政策路径和可行性咨询清楚，再决定动不动。</p>
+        <span class="svc-tag">政策路径 · 可行性研判</span>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-top">
+          <span class="svc-idx">S/06</span>
+          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 4h13l6 6v20H9z"/><path d="M22 4v6h6"/><path d="M13 16h10"/><path d="M13 21h10"/><path d="M13 26h6"/></svg>
+        </div>
+        <h3>报建咨询</h3>
+        <p>建房、改造、装修要报批，流程看不懂、材料不会备？帮你梳理流程、预审图纸、指出会被卡的点。一次咨询，可能省掉几个月的来回折腾。</p>
+        <span class="svc-tag">熟人特惠 · 轻量快交付</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span class="idx">02</span> PROCESS / 合作流程</p>
+      <h2 class="sec-title">四步，白纸黑字，<br>每一步你都看得见。</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-no">STEP / 01</span>
+        <h3>先聊（免费）</h3>
+        <p>说清楚你的地、你的房、你的想法和预算，我告诉你大概怎么做、值不值得做。口头建议不收钱。</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-no">STEP / 02</span>
+        <h3>签约</h3>
+        <p>服务内容、交付成果、付款节点全部写进协议，分阶段付款，先签约后开工，不垫资不赊账。</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-no">STEP / 03</span>
+        <h3>设计交付</h3>
+        <p>分阶段交图、分阶段确认，每一版图纸都有讲解，不满意在阶段内改，不拖到最后一锤子。</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-no">STEP / 04</span>
+        <h3>落地陪跑</h3>
+        <p>报建协助、施工关键节点到场交底，图纸上墙、工人看得懂，设计不止于交付那一刻。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section id="why">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span class="idx">03</span> WHY ME / 为什么是我</p>
+      <h2 class="sec-title">你付的每一分钱，<br>都花在设计和落地本身。</h2>
+    </div>
+    <div class="why-wrap">
+      <div class="why-list reveal">
+        <div class="why-item">
+          <span class="mark">W.1</span>
+          <div>
+            <h3>20 年完整经验</h3>
+            <p>不是刚出道的绘图员——从方案到施工图、从报批到工地，建筑的整条链路我都完整走过。</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="mark">W.2</span>
+          <div>
+            <h3>海口在地</h3>
+            <p>台风怎么防、湿热怎么住、骑楼和火山岩怎么用得好看，还有本地报建口径与施工资源——我在这座城市跑了 20 年。</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="mark">W.3</span>
+          <div>
+            <h3>直接对接</h3>
+            <p>没有公司层层加价，没有销售中间传话。和你沟通的，就是给你画图、跑现场的人。</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="mark">W.4</span>
+          <div>
+            <h3>小活也认真接</h3>
+            <p>自建房、小店面、家里改造——大设计院不接的活，恰恰是独立建筑师最该做好的活。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact">
+    <div class="sec-head reveal">
+      <p class="sec-label"><span class="idx">04</span> CONTACT / 联系</p>
+      <h2 class="sec-title">动工之前，<br><span class="accent">先找个懂行的人聊聊。</span></h2>
+      <p class="sec-note">聊聊不收费：口头方向建议免费，合适再谈合作。涉及上门踏勘、出具图纸或书面意见，才进入正式服务流程。</p>
+    </div>
+    <div class="contact-actions reveal">
+      <a class="btn-pill" href="tel:13876249705">电话咨询 · 13876249705</a>
+      <button class="btn-pill copy-btn" id="copyWx" type="button" data-wx="westonework">
+        <span class="state-idle">复制微信号 · westonework</span>
+        <span class="state-done">✓ 已复制，微信里加我吧</span>
+      </button>
+      <div class="qr-block">
+        <img src="./wechat-qr.jpg" alt="微信二维码，扫码添加 westonework" width="118" height="118">
+        <span class="qr-cap">微信扫码添加<br>WESTONEWORK</span>
+      </div>
+    </div>
+    <div class="contact-meta reveal">
+      <div>服务范围<b>海口及海南全岛 · 乡镇项目照常接</b></div>
+      <div>响应时间<b>工作日 24 小时内回复</b></div>
+      <div>备注暗号<b>加微信备注「建房」或「改造」优先通过</b></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 大力城乡建筑设计咨询工作室</span>
+  <span>HAIKOU, HAINAN — 20.04°N 110.34°E</span>
+  <span>DESIGNED &amp; BUILT INDEPENDENTLY</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Hero load reveal ---------- */
+  var hero = document.getElementById("hero");
+  requestAnimationFrame(function(){ hero.classList.add("loaded"); });
+
+  /* ---------- Starfield: drifting stars + twinkle + mouse parallax layers ---------- */
+  var canvas = document.getElementById("field");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var stars = [];
+  var mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+  var t = 0, running = true, rafId = null;
+
+  function buildStars(){
+    var count = Math.round((W * H) / (window.innerWidth < 640 ? 5200 : 3800));
+    stars = [];
+    for (var i = 0; i < count; i++){
+      var depth = 0.25 + Math.random() * 0.75; /* parallax depth layer */
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: (0.5 + Math.random() * 1.3) * depth,
+        depth: depth,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.35 + Math.random() * 0.8,
+        vx: -(0.02 + Math.random() * 0.05) * depth,
+        vy: (0.01 + Math.random() * 0.03) * depth,
+        hue: Math.random() < 0.16 ? "167,139,250" : (Math.random() < 0.3 ? "77,216,255" : "190,214,255")
+      });
+    }
+  }
+  function resize(){
+    W = hero.clientWidth; H = hero.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildStars();
+  }
+  function frame(){
+    mouse.x += (mouse.tx - mouse.x) * 0.06;
+    mouse.y += (mouse.ty - mouse.y) * 0.1;
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+    var ox = (mouse.x - 0.5), oy = (mouse.y - 0.5);
+    for (var k = 0; k < stars.length; k++){
+      var s = stars[k];
+      s.x += s.vx; s.y += s.vy;
+      if (s.x < -4) s.x = W + 4;
+      if (s.y > H + 4) s.y = -4;
+      /* twinkle */
+      var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed * 2 + s.phase));
+      var a = (0.25 + s.depth * 0.55) * tw;
+      var px = s.x + ox * 26 * s.depth;
+      var py = s.y + oy * 18 * s.depth;
+      ctx.fillStyle = "rgba(" + s.hue + "," + a.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(px, py, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      /* glow halo for the brightest stars */
+      if (s.r > 1.1 && tw > 0.85){
+        ctx.fillStyle = "rgba(" + s.hue + "," + (a * 0.18).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(px, py, s.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    if (running && !reduced) rafId = requestAnimationFrame(frame);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  hero.addEventListener("pointermove", function(e){
+    var r = canvas.getBoundingClientRect();
+    mouse.tx = (e.clientX - r.left) / r.width;
+    mouse.ty = (e.clientY - r.top) / r.height;
+  });
+  hero.addEventListener("pointerleave", function(){ mouse.tx = 0.5; mouse.ty = 0.5; });
+  document.addEventListener("visibilitychange", function(){
+    running = !document.hidden;
+    if (running && !reduced){ cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame); }
+  });
+  if (reduced){
+    t = 1.2; frame(); /* static single frame for reduced motion */
+  } else {
+    rafId = requestAnimationFrame(frame);
+  }
+
+  /* ---------- Scroll parallax on hero rows ---------- */
+  var parallaxRows = document.querySelectorAll(".hero h1 .row");
+  if (!reduced){
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.scrollY;
+        if (y < window.innerHeight * 1.2){
+          parallaxRows.forEach(function(row){
+            var s = parseFloat(row.getAttribute("data-speed") || "0");
+            row.style.transform = "translateY(" + (y * s).toFixed(1) + "px)";
+          });
+        }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- Copy WeChat ID ---------- */
+  var copyBtn = document.getElementById("copyWx");
+  copyBtn.addEventListener("click", function(){
+    var wx = copyBtn.getAttribute("data-wx");
+    function done(){
+      copyBtn.classList.add("done");
+      setTimeout(function(){ copyBtn.classList.remove("done"); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(wx).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = wx; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
+</script>
+</body>
+</html>
