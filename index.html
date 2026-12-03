@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>大力城乡建筑设计咨询工作室 — 海口｜自建房 · 改造 · 报建咨询</title>
-<meta name="description" content="20 年建筑设计经验，海口本地独立执业。乡村自建房/乡墅设计、民宿改造、小商业空间、私宅适老化改造、城市更新咨询、报建咨询。先聊聊，不收费。">
+<title>大力建筑设计工作室 — 海口｜自建房 · 改造 · 报建咨询</title>
+<meta name="description" content="将近 20 年建筑设计经验，海口本地独立执业。乡村自建房/乡墅设计、民宿改造、报建咨询。先聊聊，不收费。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -197,17 +197,14 @@ section{padding:clamp(72px,10vw,140px) var(--pad);position:relative}
 }
 .sec-note{margin-top:16px;color:var(--text-dim);max-width:38em}
 
-/* Services grid — glass glow cards */
-.svc-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:1120px}
-@media (min-width:640px){.svc-grid{grid-template-columns:1fr 1fr}}
-@media (min-width:1024px){.svc-grid{grid-template-columns:1fr 1fr 1fr}}
+/* Services — full-width blocks, each with its own portfolio slots */
+.svc-list{display:flex;flex-direction:column;gap:22px;max-width:1120px}
 .svc{
   background:var(--surface);
   border:1px solid var(--line);border-radius:20px;
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:inset 0 1px 0 rgba(160,210,255,.14),0 0 0 rgba(77,216,255,0);
-  padding:30px 26px 26px;min-height:230px;
-  display:flex;flex-direction:column;gap:14px;
+  padding:30px 26px 26px;
   transition:transform .22s ease-out,border-color .22s ease-out,box-shadow .22s ease-out;
 }
 .svc:hover{
@@ -215,15 +212,50 @@ section{padding:clamp(72px,10vw,140px) var(--pad);position:relative}
   border-color:var(--line-hi);
   box-shadow:inset 0 1px 0 rgba(160,210,255,.22),var(--glow-cyan);
 }
+@media (min-width:900px){
+  .svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start;padding:38px 36px 34px}
+}
+.svc-info{display:flex;flex-direction:column;gap:14px;min-width:0}
 .svc-top{display:flex;justify-content:space-between;align-items:flex-start}
 .svc-idx{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--text-dim)}
 .svc-icon{
   width:36px;height:36px;stroke:var(--accent);stroke-width:1.5;fill:none;stroke-linecap:square;
   filter:drop-shadow(0 0 6px rgba(77,216,255,.55));
 }
-.svc h3{font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--text-hi)}
+.svc h3{font-family:var(--font-display);font-weight:700;font-size:clamp(19px,2.2vw,24px);color:var(--text-hi)}
 .svc p{font-size:14px;color:var(--text-dim);line-height:1.75}
 .svc .svc-tag{margin-top:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:rgba(136,148,189,.8)}
+
+/* Portfolio slots — blueprint-style placeholders, swap in real photos later */
+.pf{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pf-label{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--text-dim);
+  text-transform:uppercase;display:flex;align-items:center;gap:10px;
+}
+.pf-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.pf-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:560px){.pf-grid{grid-template-columns:repeat(3,1fr)}}
+.pf-slot{
+  position:relative;margin:0;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
+  border:1px dashed rgba(120,168,255,.38);
+  background:
+    radial-gradient(240px 160px at 50% 40%, rgba(77,216,255,.06), transparent 70%),
+    rgba(10,16,48,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .22s ease-out,background .22s ease-out;
+}
+.svc:hover .pf-slot{border-color:rgba(140,190,255,.55)}
+.pf-slot::before{content:"+";position:absolute;top:7px;left:9px;font-family:var(--font-mono);font-size:10px;color:rgba(120,168,255,.4)}
+.pf-slot::after{content:"+";position:absolute;bottom:7px;right:9px;font-family:var(--font-mono);font-size:10px;color:rgba(120,168,255,.4)}
+.pf-slot .cross{font-family:var(--font-mono);font-size:20px;color:var(--accent);text-shadow:0 0 12px rgba(77,216,255,.55);line-height:1}
+.pf-slot figcaption{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:rgba(136,148,189,.85);text-align:center;padding:0 10px}
+.pf-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-slot.has-img{border-style:solid;border-color:var(--line)}
+.pf-slot .pf-cap{
+  position:absolute;left:0;right:0;bottom:0;padding:18px 12px 9px;text-align:left;
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:rgba(238,243,255,.92);
+  background:linear-gradient(transparent,rgba(5,7,24,.8));
+}
 
 /* Process */
 .steps{max-width:1120px;display:grid;grid-template-columns:1fr;gap:0}
@@ -302,7 +334,7 @@ footer{
 
 <header>
   <a class="brand" href="#top" aria-label="回到顶部">
-    <span class="brand-name">大力城乡建筑设计咨询工作室</span>
+    <span class="brand-name">大力建筑设计工作室</span>
     <span class="brand-tag">EST.2006 / HAIKOU</span>
   </a>
   <nav aria-label="页面导航">
@@ -329,11 +361,11 @@ footer{
         <span class="row" data-speed="0.05"><span class="line">先找个<span class="accent">懂行</span>的人。</span></span>
       </h1>
       <p class="hero-sub">
-        我是大力，20 年高级建筑师 / 二级建造师 / 注册监理工程师，独立开干。<br>
-        拒绝公司层层加价，砍掉销售中间传话。<br>
-        在这里，倾听你需求的人，就是为你设计的人；<br>
-        为你设计的人，就是帮你跑现场解决问题的人。<br>
-        <span class="accent">没有中间商，只有懂行人。</span>
+        我是大力，将近 20 年建筑设计经验，<br>
+        高级建筑师 / 二级建造师 / 注册监理工程师。<br>
+        对热带建筑设计有丰富经验，帮你解决建房中的实际痛点。<br>
+        拒绝公司层层加价，<span class="accent">没有中间商</span>。<br>
+        在这里，倾听你需求的人，就是为你设计的人。
       </p>
       <div class="hero-cta">
         <a class="btn-pill" href="#contact">免费聊聊 →</a>
@@ -341,7 +373,7 @@ footer{
       </div>
     </div>
     <div class="hero-foot">
-      <span>SELF-BUILT HOUSE · HOMESTAY · RETAIL · AGING-IN-PLACE · URBAN RENEWAL · PERMIT</span>
+      <span>SELF-BUILT HOUSE · HOMESTAY · PERMIT CONSULTING</span>
       <span class="right">SCROLL ↓</span>
     </div>
   </div>
@@ -351,62 +383,68 @@ footer{
     <div class="sec-head reveal">
       <p class="sec-label"><span class="idx">01</span> SERVICES / 服务清单</p>
       <h2 class="sec-title">大设计院不接的活，<br>正是我最想做好的活。</h2>
-      <p class="sec-note">从一块宅基地到一间小店，所有服务由我本人直接交付：面谈、踏勘、设计、报建协助、工地交底，一个人负责到底。</p>
+      <p class="sec-note">从一块宅基地到一间民宿，所有服务由我本人直接交付：面谈、踏勘、设计、报建协助、工地交底，一个人负责到底。</p>
     </div>
-    <div class="svc-grid">
+    <!-- 作品集：每个板块右侧预留 3 个照片位。以后有实拍案例时，把
+         <figure class="pf-slot"> 里的 <span class="cross"> 和 <figcaption> 换成
+         <img src="./works/xxx.jpg" alt="案例描述"> 即可，样式已适配。 -->
+    <div class="svc-list">
       <article class="svc reveal">
-        <div class="svc-top">
-          <span class="svc-idx">S/01</span>
-          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 15 17 5l13 10"/><path d="M7 14v14h20V14"/><path d="M14 28v-8h6v8"/></svg>
+        <div class="svc-info">
+          <div class="svc-top">
+            <span class="svc-idx">S/01</span>
+            <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 15 17 5l13 10"/><path d="M7 14v14h20V14"/><path d="M14 28v-8h6v8"/></svg>
+          </div>
+          <h3>乡村自建房 / 乡墅设计</h3>
+          <p>回老家盖房最怕两件事：钱花冤枉，报建被卡。户型设计 + 全套施工图 + 报建代办一条龙，图纸按报建标准出，布局按海南气候做——通风、遮阳、防潮，住进去才知道差别。</p>
+          <span class="svc-tag">房子是用来住的，不是给别人看的</span>
         </div>
-        <h3>乡村自建房 / 乡墅设计</h3>
-        <p>回老家盖房最怕两件事：钱花冤枉，报建被卡。户型设计 + 全套施工图 + 报建代办一条龙，图纸按报建标准出，布局按海南气候做——通风、遮阳、防潮，住进去才知道差别。</p>
-        <span class="svc-tag">房子是用来住的，不是给别人看的</span>
+        <div class="pf">
+          <p class="pf-label">作品集 / 乡墅案例</p>
+          <div class="pf-grid">
+            <figure class="pf-slot has-img"><img src="./works/villa-classic.jpg" alt="新古典风格乡村别墅概念方案「椰风海韵」立面效果" loading="lazy"><span class="pf-cap">椰风海韵 · 新古典乡墅概念</span></figure>
+            <figure class="pf-slot has-img"><img src="./works/villa-asia-pool.jpg" alt="新亚洲风格乡墅概念方案，泳池与椰林景观" loading="lazy"><span class="pf-cap">新亚洲乡墅概念 · 泳池</span></figure>
+            <figure class="pf-slot has-img"><img src="./works/villa-asia-court.jpg" alt="新亚洲风格乡墅概念方案，庭院水景" loading="lazy"><span class="pf-cap">新亚洲乡墅概念 · 庭院水景</span></figure>
+          </div>
+        </div>
       </article>
       <article class="svc reveal">
-        <div class="svc-top">
-          <span class="svc-idx">S/02</span>
-          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26V12"/><path d="M4 20h26v6"/><path d="M4 23h26"/><path d="M8 20v-4h8v4"/><circle cx="25" cy="15" r="3"/></svg>
+        <div class="svc-info">
+          <div class="svc-top">
+            <span class="svc-idx">S/02</span>
+            <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26V12"/><path d="M4 20h26v6"/><path d="M4 23h26"/><path d="M8 20v-4h8v4"/><circle cx="25" cy="15" r="3"/></svg>
+          </div>
+          <h3>民宿改造</h3>
+          <p>老宅旧楼改民宿，先算清两笔账：哪里必须动（结构、消防、报建红线），哪里不值得动（省钱出效果的改造手法）。在地元素用得好，比砸钱装修更出片。</p>
+          <span class="svc-tag">火山岩 / 骑楼在地元素</span>
         </div>
-        <h3>民宿改造</h3>
-        <p>老宅旧楼改民宿，先算清两笔账：哪里必须动（结构、消防、报建红线），哪里不值得动（省钱出效果的改造手法）。在地元素用得好，比砸钱装修更出片。</p>
-        <span class="svc-tag">火山岩 / 骑楼在地元素</span>
+        <div class="pf">
+          <p class="pf-label">作品集 / 民宿案例</p>
+          <div class="pf-grid">
+            <figure class="pf-slot has-img"><img src="./works/villa-sea.jpg" alt="滨海白色曲线型民宿概念方案「海境跃影」" loading="lazy"><span class="pf-cap">海境跃影 · 滨海民宿概念</span></figure>
+            <figure class="pf-slot has-img"><img src="./works/homestay-seaview.jpg" alt="海景精品民宿概念方案，现代简约风格" loading="lazy"><span class="pf-cap">海景精品民宿概念</span></figure>
+            <figure class="pf-slot has-img"><img src="./works/homestay-nanyu.jpg" alt="「南屿」民宿概念方案，白色现代建筑群与水院" loading="lazy"><span class="pf-cap">南屿 · 水院民宿概念</span></figure>
+          </div>
+        </div>
       </article>
       <article class="svc reveal">
-        <div class="svc-top">
-          <span class="svc-idx">S/03</span>
-          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M5 12h24l-2-6H7l-2 6Z"/><path d="M6 12v16h22V12"/><path d="M13 28v-9h8v9"/></svg>
+        <div class="svc-info">
+          <div class="svc-top">
+            <span class="svc-idx">S/03</span>
+            <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 4h13l6 6v20H9z"/><path d="M22 4v6h6"/><path d="M13 16h10"/><path d="M13 21h10"/><path d="M13 26h6"/></svg>
+          </div>
+          <h3>报建咨询</h3>
+          <p>建房、改造、装修要报批，流程看不懂、材料不会备？帮你梳理流程、预审图纸、指出会被卡的点。一次咨询，可能省掉几个月的来回折腾。</p>
+          <span class="svc-tag">熟人特惠 · 轻量快交付</span>
         </div>
-        <h3>小商业空间设计</h3>
-        <p>餐饮、零售、工作室——小店装修水深，消防和报建是隐形地雷，踩一个停业整顿。设计阶段就把红线排掉，装修队拿着图就能开工。</p>
-        <span class="svc-tag">消防 · 报建红线前置排查</span>
-      </article>
-      <article class="svc reveal">
-        <div class="svc-top">
-          <span class="svc-idx">S/04</span>
-          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M12 11v9h8"/><path d="M12 16h7"/><path d="M20 20l4 8"/><path d="M8 24a8 8 0 1 0 13 6"/></svg>
+        <div class="pf">
+          <p class="pf-label">作品集 / 报建案例</p>
+          <div class="pf-grid">
+            <figure class="pf-slot"><span class="cross">+</span><figcaption>报建案例 · 01</figcaption></figure>
+            <figure class="pf-slot"><span class="cross">+</span><figcaption>报建案例 · 02</figcaption></figure>
+            <figure class="pf-slot"><span class="cross">+</span><figcaption>报建案例 · 03</figcaption></figure>
+          </div>
         </div>
-        <h3>私宅适老化改造</h3>
-        <p>父母年纪大了，家里的台阶、卫生间、灯光都是隐患。适老化不是装几个扶手，是一次系统的居住安全体检：上门评估、出方案，钱花在刀刃上。</p>
-        <span class="svc-tag">上门评估 · 子女远程可委托</span>
-      </article>
-      <article class="svc reveal">
-        <div class="svc-top">
-          <span class="svc-idx">S/05</span>
-          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M6 28V10l7-4v22"/><path d="M13 14l9-4v18"/><path d="M22 18l6-2v12"/><path d="M3 28h28"/></svg>
-        </div>
-        <h3>城市更新设计咨询</h3>
-        <p>临街立面改造、旧楼加装电梯、社区微更新——海口正在推进大规模城市更新。家里有旧楼、铺面、改造想法，先把政策路径和可行性咨询清楚，再决定动不动。</p>
-        <span class="svc-tag">政策路径 · 可行性研判</span>
-      </article>
-      <article class="svc reveal">
-        <div class="svc-top">
-          <span class="svc-idx">S/06</span>
-          <svg class="svc-icon" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 4h13l6 6v20H9z"/><path d="M22 4v6h6"/><path d="M13 16h10"/><path d="M13 21h10"/><path d="M13 26h6"/></svg>
-        </div>
-        <h3>报建咨询</h3>
-        <p>建房、改造、装修要报批，流程看不懂、材料不会备？帮你梳理流程、预审图纸、指出会被卡的点。一次咨询，可能省掉几个月的来回折腾。</p>
-        <span class="svc-tag">熟人特惠 · 轻量快交付</span>
       </article>
     </div>
   </section>
@@ -452,7 +490,7 @@ footer{
         <div class="why-item">
           <span class="mark">W.1</span>
           <div>
-            <h3>20 年完整经验</h3>
+            <h3>将近 20 年完整经验</h3>
             <p>不是刚出道的绘图员——从方案到施工图、从报批到工地，建筑的整条链路我都完整走过。</p>
           </div>
         </div>
@@ -460,7 +498,7 @@ footer{
           <span class="mark">W.2</span>
           <div>
             <h3>海口在地</h3>
-            <p>台风怎么防、湿热怎么住、骑楼和火山岩怎么用得好看，还有本地报建口径与施工资源——我在这座城市跑了 20 年。</p>
+            <p>台风怎么防、湿热怎么住、骑楼和火山岩怎么用得好看，还有本地报建口径与施工资源——我在这座城市跑了将近 20 年。</p>
           </div>
         </div>
         <div class="why-item">
@@ -474,7 +512,7 @@ footer{
           <span class="mark">W.4</span>
           <div>
             <h3>小活也认真接</h3>
-            <p>自建房、小店面、家里改造——大设计院不接的活，恰恰是独立建筑师最该做好的活。</p>
+            <p>自建房、民宿改造、报建跑腿——大设计院看不上的活，恰恰是独立建筑师最该做好的活。</p>
           </div>
         </div>
       </div>
@@ -509,7 +547,7 @@ footer{
 </main>
 
 <footer>
-  <span>© 2026 大力城乡建筑设计咨询工作室</span>
+  <span>© 2026 大力建筑设计工作室</span>
   <span>HAIKOU, HAINAN — 20.04°N 110.34°E</span>
   <span>DESIGNED &amp; BUILT INDEPENDENTLY</span>
 </footer>
